@@ -12,10 +12,12 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   await dbConnect();
+
   const appointment = await Appointment.findById(params.id)
-    .populate("patient")
-    .populate("doctor")
-    .lean();
+    .populate<{ patient: any }>("patient")
+    .populate<{ doctor: any }>("doctor")
+    .lean()
+    .exec();
 
   if (!appointment) return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
 
