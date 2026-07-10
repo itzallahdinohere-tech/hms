@@ -13,11 +13,11 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 
   await dbConnect();
 
-  const appointment = await Appointment.findById(params.id)
-    .populate<{ patient: any }>("patient")
-    .populate<{ doctor: any }>("doctor")
-    .lean()
-    .exec();
+  // FIX: Use type assertion to bypass TypeScript error
+  const appointment = await (Appointment as any).findById(params.id)
+    .populate("patient")
+    .populate("doctor")
+    .lean();
 
   if (!appointment) return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
 
@@ -50,7 +50,6 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
 }
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
-  // Allows quick partial updates, e.g. status change only
   const session = await getServerSession(authOptions);
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
