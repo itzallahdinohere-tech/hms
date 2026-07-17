@@ -23,7 +23,7 @@ export const authOptions: NextAuthOptions = {
 
         await dbConnect();
 
-        const user = await User.findOne({ email: credentials.email.toLowerCase() });
+        const user = await (User as any).findOne({ email: credentials.email.toLowerCase() });
         if (!user) {
           throw new Error("Invalid email or password");
         }
