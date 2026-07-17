@@ -1,7 +1,25 @@
-node_modules
-.next
+# Environment Variables
 .env
 .env.local
-.env.production
+.env.development.local
+.env.production.local
+
+# Node Modules
+node_modules/
+
+# Next.js
+.next/
+out/
+
+# Logs
 *.log
-.vercel
+
+# OS Files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Build
+dist/
