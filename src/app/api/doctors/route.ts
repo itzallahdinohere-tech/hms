@@ -31,12 +31,12 @@ export async function GET(req: NextRequest) {
   }
 
   if (all === "true") {
-    const doctors = await Doctor.find(query).sort({ name: 1 }).lean();
+    const doctors = await (Doctor as any).find(query).sort({ name: 1 }).lean();
     return NextResponse.json({ data: doctors });
   }
 
-  const total = await Doctor.countDocuments(query);
-  const doctors = await Doctor.find(query)
+  const total = await (Doctor as any).countDocuments(query);
+  const doctors = await (Doctor as any).find(query)
     .sort({ createdAt: -1 })
     .skip((page - 1) * limit)
     .limit(limit)
@@ -72,7 +72,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const existing = await Doctor.findOne({ email: parsed.data.email.toLowerCase() });
+  const existing = await (Doctor as any).findOne({ email: parsed.data.email.toLowerCase() });
   if (existing) {
     return NextResponse.json(
       { error: "Validation failed", issues: { email: ["This email is already registered to another doctor"] } },
@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const doctor = await Doctor.create({
+  const doctor = await (Doctor as any).create({
     ...parsed.data,
     email: parsed.data.email.toLowerCase(),
     createdBy: session.user.id,

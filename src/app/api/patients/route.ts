@@ -29,12 +29,12 @@ export async function GET(req: NextRequest) {
   }
 
   if (all === "true") {
-    const patients = await Patient.find(query).sort({ fullName: 1 }).lean();
+    const patients = await (Patient as any).find(query).sort({ fullName: 1 }).lean();
     return NextResponse.json({ data: patients });
   }
 
-  const total = await Patient.countDocuments(query);
-  const patients = await Patient.find(query)
+  const total = await (Patient as any).countDocuments(query);
+  const patients = await (Patient as any).find(query)
     .sort({ createdAt: -1 })
     .skip((page - 1) * limit)
     .limit(limit)
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const patient = await Patient.create({
+  const patient = await (Patient as any).create({
     ...parsed.data,
     createdBy: session.user.id,
   });

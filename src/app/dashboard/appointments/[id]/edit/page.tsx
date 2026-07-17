@@ -7,7 +7,7 @@ import AppointmentForm from "@/components/AppointmentForm";
 
 export default async function EditAppointmentPage({ params }: { params: { id: string } }) {
   await dbConnect();
-  const appointment = await Appointment.findById(params.id)
+  const appointment = await (Appointment as any).findById(params.id)
     .populate("patient")
     .populate("doctor")
     .lean();

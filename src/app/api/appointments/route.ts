@@ -68,10 +68,10 @@ export async function GET(req: NextRequest) {
     sortBy === "patient"
       ? "patient.fullName"
       : sortBy === "doctor"
-      ? "doctor.name"
-      : sortBy === "status"
-      ? "status"
-      : "date";
+        ? "doctor.name"
+        : sortBy === "status"
+          ? "status"
+          : "date";
 
   pipeline.push({ $sort: { [sortField]: sortDir } });
   pipeline.push({ $skip: (page - 1) * limit });
@@ -106,7 +106,7 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const appointment = await Appointment.create({
+  const appointment = await (Appointment as any).create({
     ...parsed.data,
     createdBy: session.user.id,
   });

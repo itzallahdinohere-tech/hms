@@ -13,7 +13,6 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
 
   await dbConnect();
 
-  // FIX: Use type assertion to bypass TypeScript error
   const appointment = await (Appointment as any).findById(params.id)
     .populate("patient")
     .populate("doctor")
@@ -39,7 +38,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     );
   }
 
-  const appointment = await Appointment.findByIdAndUpdate(params.id, parsed.data, {
+  const appointment = await (Appointment as any).findByIdAndUpdate(params.id, parsed.data, {
     new: true,
     runValidators: true,
   });
@@ -62,7 +61,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     if (key in body) update[key] = body[key];
   }
 
-  const appointment = await Appointment.findByIdAndUpdate(params.id, update, {
+  const appointment = await (Appointment as any).findByIdAndUpdate(params.id, update, {
     new: true,
     runValidators: true,
   });
@@ -80,7 +79,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
   }
 
   await dbConnect();
-  const deleted = await Appointment.findByIdAndDelete(params.id);
+  const deleted = await (Appointment as any).findByIdAndDelete(params.id);
   if (!deleted) return NextResponse.json({ error: "Appointment not found" }, { status: 404 });
 
   return NextResponse.json({ data: { id: params.id } });

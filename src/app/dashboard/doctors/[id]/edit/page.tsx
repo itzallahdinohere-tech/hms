@@ -5,7 +5,7 @@ import DoctorForm from "@/components/DoctorForm";
 
 export default async function EditDoctorPage({ params }: { params: { id: string } }) {
   await dbConnect();
-  const doctor = await Doctor.findById(params.id).lean();
+  const doctor = await (Doctor as any).findById(params.id).lean();
   if (!doctor) notFound();
 
   const d = doctor as any;

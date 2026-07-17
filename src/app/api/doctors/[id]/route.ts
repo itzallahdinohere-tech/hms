@@ -11,7 +11,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   await dbConnect();
-  const doctor = await Doctor.findById(params.id).lean();
+  const doctor = await (Doctor as any).findById(params.id).lean();
   if (!doctor) return NextResponse.json({ error: "Doctor not found" }, { status: 404 });
 
   return NextResponse.json({ data: doctor });
@@ -35,7 +35,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     );
   }
 
-  const duplicate = await Doctor.findOne({
+  const duplicate = await (Doctor as any).findOne({
     email: parsed.data.email.toLowerCase(),
     _id: { $ne: params.id },
   });
@@ -46,7 +46,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     );
   }
 
-  const doctor = await Doctor.findByIdAndUpdate(
+  const doctor = await (Doctor as any).findByIdAndUpdate(
     params.id,
     { ...parsed.data, email: parsed.data.email.toLowerCase() },
     { new: true, runValidators: true }
@@ -74,7 +74,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
     );
   }
 
-  const deleted = await Doctor.findByIdAndDelete(params.id);
+  const deleted = await (Doctor as any).findByIdAndDelete(params.id);
   if (!deleted) return NextResponse.json({ error: "Doctor not found" }, { status: 404 });
 
   return NextResponse.json({ data: { id: params.id } });

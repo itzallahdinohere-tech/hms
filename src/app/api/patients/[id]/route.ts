@@ -11,7 +11,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
   if (!session) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
   await dbConnect();
-  const patient = await Patient.findById(params.id).lean();
+  const patient = await (Patient as any).findById(params.id).lean();
   if (!patient) return NextResponse.json({ error: "Patient not found" }, { status: 404 });
 
   return NextResponse.json({ data: patient });
@@ -35,7 +35,7 @@ export async function PUT(req: NextRequest, { params }: { params: { id: string }
     );
   }
 
-  const patient = await Patient.findByIdAndUpdate(params.id, parsed.data, {
+  const patient = await (Patient as any).findByIdAndUpdate(params.id, parsed.data, {
     new: true,
     runValidators: true,
   });
@@ -62,7 +62,7 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
     );
   }
 
-  const deleted = await Patient.findByIdAndDelete(params.id);
+  const deleted = await (Patient as any).findByIdAndDelete(params.id);
   if (!deleted) return NextResponse.json({ error: "Patient not found" }, { status: 404 });
 
   return NextResponse.json({ data: { id: params.id } });
